@@ -1305,6 +1305,9 @@
     }
   },
   "shell": {
+    "minimize": "Minimizar",
+    "maximize": "Maximizar",
+    "restore": "Restaurar",
     "estimatedWordsRemaining": "Palavras restantes estimadas",
     "byokTitle": "Suas próprias chaves",
     "byokDescription": "As solicitações de voz e IA vão direto para os provedores que você configurou.",

@@ -1305,6 +1305,9 @@
     }
   },
   "shell": {
+    "minimize": "Minimieren",
+    "maximize": "Maximieren",
+    "restore": "Wiederherstellen",
     "estimatedWordsRemaining": "Geschätzte verbleibende Wörter",
     "byokTitle": "Eigene Schlüssel",
     "byokDescription": "Sprach- und KI-Anfragen gehen direkt an die von dir konfigurierten Anbieter.",

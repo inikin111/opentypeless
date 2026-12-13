@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main-windows-titlebar",
+  "description": "Window controls for the Windows main view",
+  "windows": ["main"],
+  "platforms": ["windows"],
+  "permissions": ["core:window:allow-minimize", "core:window:allow-toggle-maximize"]
+}

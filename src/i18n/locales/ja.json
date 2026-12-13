@@ -1305,6 +1305,9 @@
     }
   },
   "shell": {
+    "minimize": "最小化",
+    "maximize": "最大化",
+    "restore": "元に戻す",
     "estimatedWordsRemaining": "残り文字数の目安",
     "byokTitle": "自分のキーを使用",
     "byokDescription": "音声と AI のリクエストは設定したプロバイダーに直接送信されます。",

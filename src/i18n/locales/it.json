@@ -1305,6 +1305,9 @@
     }
   },
   "shell": {
+    "minimize": "Riduci a icona",
+    "maximize": "Ingrandisci",
+    "restore": "Ripristina",
     "estimatedWordsRemaining": "Parole rimanenti stimate",
     "byokTitle": "Le tue chiavi",
     "byokDescription": "Le richieste vocali e IA vanno direttamente ai provider che hai configurato.",

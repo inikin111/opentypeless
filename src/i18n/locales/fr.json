@@ -1305,6 +1305,9 @@
     }
   },
   "shell": {
+    "minimize": "Réduire",
+    "maximize": "Agrandir",
+    "restore": "Restaurer",
     "estimatedWordsRemaining": "Mots restants estimés",
     "byokTitle": "Vos propres clés",
     "byokDescription": "Les requêtes vocales et IA vont directement aux fournisseurs configurés.",

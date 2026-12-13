@@ -1305,6 +1305,9 @@
     }
   },
   "shell": {
+    "minimize": "최소화",
+    "maximize": "최대화",
+    "restore": "이전 크기로 복원",
     "estimatedWordsRemaining": "예상 남은 단어 수",
     "byokTitle": "내 키 사용",
     "byokDescription": "음성 및 AI 요청은 설정한 제공업체로 바로 전송됩니다.",

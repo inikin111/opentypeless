@@ -18,6 +18,7 @@ import { AccessibilityBanner } from './AccessibilityBanner'
 import { CloudServiceBanner } from './CloudServiceBanner'
 import { BrandMark } from './BrandMark'
 import { UsageCard } from './UsageCard'
+import { WindowsTitleBar } from './WindowsTitleBar'
 
 const NAV_ITEMS: { id: Page; labelKey: string; icon: typeof Home }[] = [
   { id: 'home', labelKey: 'nav.home', icon: Home },
@@ -28,6 +29,7 @@ const NAV_ITEMS: { id: Page; labelKey: string; icon: typeof Home }[] = [
 ]
 
 const isMac = typeof navigator !== 'undefined' && /mac/i.test(navigator.platform)
+const isWindows = typeof navigator !== 'undefined' && /^Win/i.test(navigator.platform)
 
 interface Props {
   children: React.ReactNode
@@ -43,24 +45,27 @@ export function MainLayout({ children, onPreviewAction, previewPage }: Props) {
   const user = useAuthStore((s) => s.user)
   const { t } = useTranslation()
 
-  const planLabel = !user
-    ? null
-    : hasCloudAccess
-      ? plan === 'lifetime_starter'
-        ? t('shell.planLifetime')
-        : t('nav.pro')
-      : t('shell.planFree')
+  const planLabel =
+    !user || isWindows
+      ? null
+      : hasCloudAccess
+        ? plan === 'lifetime_starter'
+          ? t('shell.planLifetime')
+          : t('nav.pro')
+        : t('shell.planFree')
 
   return (
     <div className="flex h-full w-full bg-bg-primary text-text-primary">
       <aside className="flex w-[210px] shrink-0 flex-col py-2 pl-2">
         <div className="flex h-full flex-col rounded-[20px] bg-fill-thin px-3">
           <div
-            data-tauri-drag-region
+            data-tauri-drag-region={isWindows ? 'deep' : true}
             className={`flex items-center gap-2 px-2 pb-4 ${isMac ? 'pt-[52px]' : 'pt-5'}`}
           >
-            <BrandMark size={20} className="text-text-primary" />
-            <span className="text-[16px] font-semibold tracking-tight">{t('app.name')}</span>
+            <BrandMark size={isWindows ? 28 : 20} className="text-text-primary" />
+            <span className={isWindows ? 'sr-only' : 'text-[16px] font-semibold tracking-tight'}>
+              {t('app.name')}
+            </span>
             {planLabel && (
               <span
                 className={`ml-auto rounded-[6px] px-1.5 py-0.5 text-[11px] font-medium ${
@@ -147,7 +152,11 @@ export function MainLayout({ children, onPreviewAction, previewPage }: Props) {
       </aside>
 
       <main className="flex min-w-[540px] flex-1 flex-col">
-        <div data-tauri-drag-region className="h-[12px] shrink-0" />
+        {isWindows && !onPreviewAction ? (
+          <WindowsTitleBar />
+        ) : (
+          <div data-tauri-drag-region className="h-[12px] shrink-0" />
+        )}
         {!onPreviewAction && <AccessibilityBanner />}
         {!onPreviewAction && <CloudServiceBanner />}
         <div

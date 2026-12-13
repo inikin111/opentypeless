@@ -1305,6 +1305,9 @@
     }
   },
   "shell": {
+    "minimize": "最小化",
+    "maximize": "最大化",
+    "restore": "还原",
     "estimatedWordsRemaining": "预计剩余字数",
     "byokTitle": "使用自己的密钥",
     "byokDescription": "语音和 AI 请求直接发送到你配置的服务商。",
